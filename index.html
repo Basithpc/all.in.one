@@ -103,7 +103,6 @@ main{padding:160px 24px}
 .hijri{font-size:13px;opacity:.6;margin-top:2px}
 .day{width:min(220px,60vw);height:6px;margin:12px auto 0;border-radius:6px;background:var(--card2);border:1px solid var(--edge);overflow:hidden}
 .day span{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--accent3),var(--accent));box-shadow:0 0 10px var(--accent3);transition:width 1s linear}
-.pct{font-size:12px;opacity:.55;margin-top:5px}
 @keyframes blink{50%{opacity:.25}}
 @keyframes sheen{to{background-position:200% 0}}
 @keyframes pop{from{opacity:0;transform:perspective(800px) translateY(40px) scale(.9) rotateX(14deg);filter:blur(6px)}}
@@ -141,7 +140,6 @@ main{padding:160px 24px}
   <div class="date" id="date"></div>
   <div class="hijri" id="hijri"></div>
   <div class="day"><span id="dayfill"></span></div>
-  <div class="pct" id="pct"></div>
 </header>
 <main><div class="grid" id="grid"></div></main>
 <script>
@@ -149,7 +147,8 @@ main{padding:160px 24px}
 const ITEMS = [
   { name: "Daman autofill",         icon: "doc",     href: "https://basithpc.github.io/damanautofill/" },
   { name: "Company Daman Autofill", icon: "company", href: "https://basithpc.github.io/CompanyDamanAutoFill/" },
-  { name: "CV creator", icon: "cv", href: "https://basithpc.github.io/basicCVcreator/" }
+  { name: "CV creator", icon: "cv", href: "https://basithpc.github.io/basicCVcreator/" },
+  { name: "Tenancy Contract", icon: "contract", href: "#tenancy-contract" }
 ];
 
 const G = `<defs>
@@ -181,6 +180,14 @@ ICONS.cv = `<svg viewBox="0 0 96 96" aria-hidden="true">${G}${page}
     <rect x="16" y="62" width="30" height="4.5" rx="2.25" fill="#86d9a8"/>
     <circle cx="68" cy="70" r="14" fill="url(#gC)" stroke="#fff" stroke-width="2"/>
     <path d="M61 77l1.8-6 9.2-9.2 4.2 4.2-9.2 9.2z" fill="#fff"/></svg>`;
+ICONS.contract = `<svg viewBox="0 0 96 96" aria-hidden="true">${G}${page}
+    <rect x="16" y="28" width="24" height="5" rx="2.5" fill="#22c55e"/>
+    <rect x="16" y="39" width="36" height="4.5" rx="2.25" fill="#86d9a8"/>
+    <rect x="16" y="49" width="30" height="4.5" rx="2.25" fill="#86d9a8"/>
+    <path d="M16 66c3-7 6-7 8-2s4 4 7-1 4 2 7 0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="68" cy="70" r="14" fill="url(#gC)" stroke="#fff" stroke-width="2"/>
+    <path d="M68 60.5l-9.5 8h2.8V78h13.4v-9.5h2.8z" fill="#fff"/>
+    <rect x="65.6" y="71" width="4.8" height="7" rx="1" fill="#16a34a"/></svg>`;
 const ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 
 const grid = document.getElementById("grid");
@@ -199,7 +206,6 @@ function tick(){
   try{$("hijri").textContent=d.toLocaleDateString("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
   const p=(h*3600+d.getMinutes()*60+d.getSeconds())/86400;
   $("dayfill").style.width=(p*100).toFixed(2)+"%";
-  $("pct").textContent=Math.round(p*100)+"% of the day gone";
 }
 tick();setInterval(tick,1000);
 
